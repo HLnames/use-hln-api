@@ -26,8 +26,10 @@ The GitBook wallet connector page documents two main paths:
 - `@hlnames/rainbowkit`
   - For new projects: install `@hlnames/rainbowkit@latest` and use it where you would otherwise use `@rainbow-me/rainbowkit`.
   - For existing RainbowKit apps: install the HL Names fork of `@rainbow-me/rainbowkit@2.2.10` so current imports can stay unchanged.
+  - Prefer the upstream-published GitHub install path or repository link when the goal is to follow the latest maintained HL Names integration.
 - Dynamic
   - GitBook links to `https://github.com/ori-wagmi/hlnames_dynamic` for Dynamic-based integration.
+  - Prefer the linked GitHub branch or repository reference when the goal is to follow the latest maintained integration example.
 
 When the user asks for frontend wiring, start from the wallet stack they already use rather than inventing a custom resolution layer.
 
@@ -50,5 +52,6 @@ For end-to-end third-party minting examples, use the consulted public repo:
   - `example/getSignedArgs.ts`
   - `example/getSignedArgs+Mint.ts`
   - `example/getSignedArgs+Mint.py`
+- Treat this repo as the upstream reference point when the goal is to follow the latest maintained minting examples.
 
 Use that repo when the user wants implementation examples for fetching signed arguments or continuing into the mint transaction flow.
