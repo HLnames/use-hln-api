@@ -55,4 +55,44 @@ Use the repo as a Claude plugin/project and Claude can load the skill from `skil
 
 ### Gemini CLI
 
-TODO
+Gemini CLI supports skills natively.
+
+Install from a local checkout by targeting the canonical skill directory:
+
+```bash
+gemini skills install ./skills/use-hln-api --scope workspace
+```
+
+Or install from this Git repo by path:
+
+```bash
+gemini skills install https://github.com/HLnames/use_hln_api_skill.git --path skills/use-hln-api
+```
+
+To verify installation:
+
+```bash
+gemini skills list
+```
+
+N.B.: target `skills/use-hln-api/` for Gemini so it reads the canonical skill source rather than the generated Codex root copies.
+
+### OpenClaw
+
+OpenClaw uses AgentSkills-compatible skills from a `skills/` directory.
+
+Install from a local checkout by copying canonical skill directory:
+
+```bash
+mkdir -p ~/.openclaw/skills/use-hln-api
+cp -R ./skills/use-hln-api/. ~/.openclaw/skills/use-hln-api/
+```
+
+Or add at workspace scope:
+
+```bash
+mkdir -p /path/to/project/skills/use-hln-api
+cp -R ./skills/use-hln-api/. /path/to/project/skills/use-hln-api/
+```
+
+N.B.: target canonical `skills/use-hln-api/` directory for OpenClaw rather than repo root, as it contains the generated Codex-compatible version.

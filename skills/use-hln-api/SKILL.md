@@ -1,6 +1,8 @@
 ---
 name: use-hln-api
 description: Consult & operate against the Hyperliquid Names API. Use when your agent needs to resolve `.hl` names, reverse-resolve addresses, fetch HLN profiles or records, inspect owner or list queries, diagnose HLN API failures, prepare a mint-pass request, or guide HyperEVM dApp integration with HL Names.
+homepage: https://github.com/HLnames/use_hln_api_skill
+metadata: {"openclaw":{"tags":["hyperliquid","names","hyperevm","hlnames",".hl","api"],"readOnlyDefault":true}}
 ---
 
 # Use HLN API
