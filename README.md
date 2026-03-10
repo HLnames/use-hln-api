@@ -66,7 +66,7 @@ gemini skills install ./skills/use-hln-api --scope workspace
 Or install from this Git repo by path:
 
 ```bash
-gemini skills install https://github.com/HLnames/use_hln_api_skill.git --path skills/use-hln-api
+gemini skills install https://github.com/HLnames/use-hln-api-skill.git --path skills/use-hln-api
 ```
 
 To verify installation:
