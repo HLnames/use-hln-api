@@ -62,7 +62,7 @@ Use this quick routing map first:
 - Need the rendered SVG image: `GET /records/image/:tokenId`
 - Need supported coin types: `GET /records/coin_types`
 - Need owner or list queries: `GET /utils/all_names`, `GET|POST /utils/all_primary_names`, or `GET /utils/names_owner/:address`
-- Need a signed mint pass: `POST /sign_mintpass/:label` after explicit confirmation
+- Need a signed mint pass: `POST /sign_mintpass/:label` when the developer is ready to continue promptly into the mint transaction
 
 Read [references/endpoints.md](./references/endpoints.md) for the full endpoint catalog, request shapes, and response notes.
 Read [references/integration.md](./references/integration.md) when the user is integrating HL Names into a HyperEVM dApp or wallet flow.
@@ -72,7 +72,7 @@ Read [references/integration.md](./references/integration.md) when the user is i
 Apply these guardrails on every task:
 - Default read-only requests to production unless the user asks for testnet or a local environment.
 - Preserve the user’s API key and any returned mint-pass signature; do not echo them back unless necessary.
-- Ask for confirmation before `POST /sign_mintpass/:label` because it returns a sensitive signed payload even though it does not broadcast a transaction.
+- Treat `POST /sign_mintpass/:label` as a readiness check in a time-sensitive mint workflow. Request it when the developer is prepared to submit the mint transaction promptly, because the returned payload expires quickly.
 - Distinguish between “not found” and “bad input”; the API maps them differently.
 
 ## Examples

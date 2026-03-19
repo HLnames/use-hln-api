@@ -43,8 +43,9 @@ When the user asks for frontend wiring, start from the wallet stack they already
 
 - `POST /sign_mintpass/:label` is the API preflight for third-party minting.
 - The signature is valid for 1 minute, counting from the timestamp given in the response.
-- Confirm the user wants a sensitive mint-pass response before calling it.
+- Request it when the developer is ready to continue promptly into the mint transaction.
 - Validate that the label is normalized and does not include the `.hl` suffix.
+- The response is server-generated and intended for immediate use in the downstream mint call. If the mint is submitted after expiry, the onchain transaction should revert.
 
 For end-to-end third-party minting examples, use the consulted public repo:
 - `https://github.com/HLnames/hln_api_minting` (see README.md)

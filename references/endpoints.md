@@ -67,6 +67,7 @@ The Swagger UI is publicly browsable without an API key. API routes still requir
   - Use `previousResolvedAddr` to describe transitions
 - Need a minting preflight:
   - Validate the label first
-  - Confirm with the user
+  - Confirm the developer is ready to continue promptly into the mint transaction
   - Call `POST /sign_mintpass/:label`
   - Expect Swagger’s documented response fields: `label`, `sig`, `timestamp`, `token`, and `amountRequired`
+  - Treat the payload as short-lived input for immediate onchain minting rather than a long-lived credential
