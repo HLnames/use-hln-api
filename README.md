@@ -29,6 +29,65 @@ This skill helps an agent:
 - `.claude-plugin/plugin.json`: Claude plugin metadata
 - `scripts/sync-codex-skill.sh`: checks for drift & syncs canonical Claude skill files into the Codex root layout only when needed
 
+## Eval Suite
+
+- `evals/use-hln-api.lvl1.yaml`: `Lvl 1` core regression suite
+- `evals/use-hln-api.lvl2.yaml`: `Lvl 2` harder suite for stronger baselines and HLN-specific workflow/boundary checks
+- `runner/run.sh`: eval runner with `with_skill` vs `without_skill` A/B mode
+- `runner/report.sh`: Markdown report generator from `benchmark.json`
+- `results/`: local eval artifacts; only `results/.gitkeep` is intended for Git
+
+### Eval Setup
+
+Copy the env template and fill in the keys you actually plan to use:
+
+```bash
+cp .env.example .env
+```
+
+The runner auto-loads `./.env` if present. For live evals you need:
+
+- `HLN_API_KEY`
+- the provider key for the selected `--model`
+- the provider key for the selected `--judge`
+
+Defaults:
+
+- answer model: `openai/gpt-5.4-nano`
+- judge model: `openai/gpt-5.4-nano`
+- eval file: `evals/use-hln-api.lvl1.yaml`
+
+### Eval Usage
+
+Run the default `Lvl 1` suite:
+
+```bash
+./runner/run.sh
+```
+
+Run the harder `Lvl 2` suite:
+
+```bash
+./runner/run.sh --eval-file evals/use-hln-api.lvl2.yaml
+```
+
+Run one eval only:
+
+```bash
+./runner/run.sh --eval-file evals/use-hln-api.lvl2.yaml --eval lvl2-live-mintpass-expiry-hard-mode
+```
+
+Run with Venice models:
+
+```bash
+./runner/run.sh --eval-file evals/use-hln-api.lvl2.yaml --model venice/claude-sonnet-4-6 --judge venice/claude-sonnet-4-6
+```
+
+The runner writes each run under `results/iteration-<timestamp>/` and also emits:
+
+- `benchmark.json`
+- `RESULTS.md`
+
 ## Install / Use
 
 ### Codex CLI
