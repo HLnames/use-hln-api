@@ -45,8 +45,10 @@ Stay inside these non-goals unless the user explicitly asks and has the right ac
    Prefer `/utils/namehash/:domain` only when the user needs the hash itself.
 4. Call the endpoint with the correct method and headers.
 5. Interpret the response according to the API’s validation and error mapping.
+   For `records/full_record`, always distinguish `data.records` from `data.chainAddresses`: `data.records` is the user-controlled text metadata map, while `data.chainAddresses` is the structured address map by coin type.
    Read [references/validation-and-errors.md](./references/validation-and-errors.md) when inputs are malformed or results are ambiguous.
 6. Summarize the outcome and propose the next useful call instead of stopping at raw JSON.
+   For `records/full_record`, explain fields in this order when relevant: `name.*`, then `data.records`, then `data.chainAddresses`.
 
 ## Endpoint Selection
 
@@ -83,6 +85,12 @@ Happy path:
 - Call `GET /resolve/profile/:address`.
 - Return the primary name and any surfaced profile metadata.
 - If the user wants the complete Data Records map or chain addresses, suggest `GET /records/full_record/:nameHashOrId`.
+
+Full record interpretation:
+- User asks: “Is this `full_record` payload a fixed profile schema?”
+- Explain that `data.records` is a user-controlled metadata map and may include suggested keys like `Avatar`, `Twitter`, `Discord`, `Bio`, `REDIRECT`, or custom app-specific keys.
+- Contrast it with `data.chainAddresses`, which is the separate structured map of blockchain addresses by coin type.
+- If summarizing the payload, cover `name.*` first, then `data.records`, then `data.chainAddresses`.
 
 Failure path:
 - User asks: “Resolve `jeff.eth` on HLN.”

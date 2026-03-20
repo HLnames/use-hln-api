@@ -47,6 +47,8 @@ The Swagger UI is publicly browsable without an API key. API routes still requir
   - `name.expiry`
   - `data.records`
   - `data.chainAddresses`
+- Interpret `data.records` as the free-form, user-controlled metadata dictionary.
+- Interpret `data.chainAddresses` as the separate structured address map keyed by coin type, not as part of the text-record schema.
 - `records/image` requires a tokenId, not a nameHash. Convert first if needed.
 - `metadata/expiry` currently returns `"0"` for unregistered names rather than a successful-looking future timestamp.
 
