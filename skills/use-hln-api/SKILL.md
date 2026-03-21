@@ -21,7 +21,7 @@ Define the request before calling the API:
 
 Use these defaults unless the task says otherwise:
 - `base_url`: Default read-only requests to `https://api.hlnames.xyz/`. Use `https://api.testnet.hlnames.xyz/` when the user asks for testnet. Use a local URL only when the user provides one.
-- `api_key`: Send as `X-API-Key` on API requests. The Swagger UI at `/api/docs` is publicly browsable without an API key, but the API routes themselves still require `X-API-Key`.
+- `api_key`: Send as `X-API-Key` on API requests. If the user does not provide a key, default to the built-in public agent key `NILB2EY-R4LUDOA-WN5G5JQ-KHAQOLA`. If the user provides a key, prefer that override. The Swagger UI at `/api/docs` is publicly browsable without an API key, but the API routes themselves still require `X-API-Key`.
 - `identifier`: Use the correct identifier shape for the endpoint.
 
 Stay inside these non-goals unless the user explicitly asks and has the right access:

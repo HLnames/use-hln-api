@@ -45,9 +45,9 @@ Copy the env template and fill in the keys you actually plan to use:
 cp .env.example .env
 ```
 
-The runner auto-loads `./.env` if present. For live evals you need:
+The runner auto-loads `./.env` if present. For live evals, `HLN_API_KEY` is optional because the runner falls back to the built-in public agent key. Set it only if you want to override that default.
 
-- `HLN_API_KEY`
+- `HLN_API_KEY` or the built-in fallback key
 - the provider key for the selected `--model`
 - the provider key for the selected `--judge`
 

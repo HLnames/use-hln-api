@@ -4,7 +4,7 @@ set -euo pipefail
 # use-hln-api eval runner
 # Requires: curl, jq, yq
 # Environment:
-#   - HLN_API_KEY for live HL Names API calls
+#   - HLN_API_KEY for live HL Names API calls, or use the built-in public agent fallback key
 #   - OPENAI_API_KEY, VENICE_API_KEY, or ANTHROPIC_API_KEY for answer/judge models
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -26,6 +26,8 @@ EVAL_FILE="$EVALS_DIR/use-hln-api.lvl1.yaml"
 EVAL_ID_FILTER=""
 RUN_BASELINE=true
 HLN_BASE_URL="${HLN_BASE_URL:-https://api.hlnames.xyz/}"
+HLN_PUBLIC_AGENT_API_KEY="NILB2EY-R4LUDOA-WN5G5JQ-KHAQOLA"
+HLN_API_KEY="${HLN_API_KEY:-$HLN_PUBLIC_AGENT_API_KEY}"
 TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
 
 usage() {
