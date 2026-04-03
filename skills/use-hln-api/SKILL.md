@@ -1,6 +1,6 @@
 ---
 name: use-hln-api
-description: Consult & operate against the Hyperliquid Names API. Use when your agent needs to resolve `.hl` names, reverse-resolve addresses, fetch HLN profiles or records, inspect owner or list queries, diagnose HLN API failures, prepare a mint-pass request, or guide HyperEVM dApp integration with HL Names.
+description: Consult & operate against the Hyperliquid Names API. Use when your agent needs to resolve `.hl` names, reverse-resolve addresses, fetch HLN profiles or records, inspect owner or list queries, diagnose HLN API failures, prepare a mint-pass request, explain HyperEVM third-party minting (API + minter contract), or guide HyperEVM dApp integration with HL Names.
 homepage: https://github.com/HLnames/use_hln_api_skill
 metadata: {"openclaw":{"tags":["hyperliquid","names","hyperevm","hlnames",".hl","api"],"readOnlyDefault":true}}
 ---
@@ -25,7 +25,7 @@ Use these defaults unless the task says otherwise:
 - `identifier`: Use the correct identifier shape for the endpoint.
 
 Stay inside these non-goals unless the user explicitly asks and has the right access:
-- Do not broadcast blockchain transactions.
+- Do not submit or broadcast blockchain transactions unless the user explicitly asks for onchain mint submission or transaction construction; when they do, follow [references/mint-onchain.md](./references/mint-onchain.md) and treat signing, `msg.value`, and gas as the user’s or their dApp’s responsibility—not the API.
 - Do not invent undocumented endpoints.
 - Do not simulate response data, call the live API
 
@@ -50,6 +50,18 @@ Stay inside these non-goals unless the user explicitly asks and has the right ac
 6. Summarize the outcome and propose the next useful call instead of stopping at raw JSON.
    For `records/full_record`, explain fields in this order when relevant: `name.*`, then `data.records`, then `data.chainAddresses`.
 
+### Minting (end-to-end)
+
+When the user wants **third-party minting** (not just API lookups):
+
+1. **Normalize the label** for minting: ENS-normal input, no `.hl` suffix in the path; see [references/mint-onchain.md](./references/mint-onchain.md) for the stricter minting normalization vs generic skill label rules.
+2. **Optional read-only checks:** e.g. `GET /utils/namehash/:domain` then `GET /utils/registered/:nameHashOrId` if you need registration status before minting.
+3. **Mint-pass only when ready:** Call `POST /sign_mintpass/:label` when the wallet (or dApp) is prepared to build and send the transaction **immediately**—the payload expires in about a minute.
+4. **Onchain step:** Build and send the minter `mintWithNative` transaction on the correct HyperEVM network using the returned `label`, `sig`, `timestamp`, `amountRequired`, plus client-chosen `durationInYears` and optional `referral` bytes32. Full details: [references/mint-onchain.md](./references/mint-onchain.md).
+5. **Confirm:** Use the transaction receipt and explorer; follow with read-only API calls if the user wants to verify the new name.
+
+Metadata `readOnlyDefault` means: prefer read-only API work unless the user clearly wants mint-pass or full mint guidance.
+
 ## Endpoint Selection
 
 Use this quick routing map first:
@@ -68,6 +80,7 @@ Use this quick routing map first:
 
 Read [references/endpoints.md](./references/endpoints.md) for the full endpoint catalog, request shapes, and response notes.
 Read [references/integration.md](./references/integration.md) when the user is integrating HL Names into a HyperEVM dApp or wallet flow.
+Read [references/mint-onchain.md](./references/mint-onchain.md) when the user needs contract addresses, calldata shape, or value rules after `sign_mintpass`.
 
 ## Guardrails
 
@@ -103,4 +116,5 @@ Failure path:
 Load only what you need:
 - [references/endpoints.md](./references/endpoints.md): endpoint catalog, request/response notes, and environment guidance
 - [references/integration.md](./references/integration.md): HyperEVM dApp workflow, wallet integration pointers, and minting references
+- [references/mint-onchain.md](./references/mint-onchain.md): minter contract, `mintWithNative`, `msg.value`, referrals, environments
 - [references/validation-and-errors.md](./references/validation-and-errors.md): identifier validation rules, auth behavior, and error mapping

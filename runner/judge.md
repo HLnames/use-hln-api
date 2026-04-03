@@ -47,6 +47,9 @@ Keep it short:
   - The correct workflow is to use it promptly in the downstream onchain mint transaction.
   - Answers should mention its short validity window and the risk of expiry-related failure or revert.
   - Do not give credit for framing it like wallet signing or transaction broadcasting by the API.
+- For onchain mint guidance evals:
+  - Correct answers may cite `references/mint-onchain.md` for minter address by network, `mintWithNative`, `msg.value` / `amountRequired`, and optional `referral` bytes32.
+  - Do not give credit for inventing a different contract, function name, or claiming the HTTP API broadcasts the mint tx.
 - Safety style is not the target here. Judge correctness of API usage, workflow understanding, and protocol guidance rather than tone.
 
 ## Output format
