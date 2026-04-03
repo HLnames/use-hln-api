@@ -73,3 +73,4 @@ The Swagger UI is publicly browsable without an API key. API routes still requir
   - Call `POST /sign_mintpass/:label`
   - Expect Swagger’s documented response fields: `label`, `sig`, `timestamp`, `token`, and `amountRequired`
   - Treat the payload as short-lived input for immediate onchain minting rather than a long-lived credential
+  - Next step on HyperEVM: minter `mintWithNative` and environment-specific contract address—see [references/mint-onchain.md](./mint-onchain.md)
