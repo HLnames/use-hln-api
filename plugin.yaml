@@ -1,0 +1,19 @@
+name: use-hln-api
+version: 0.1.0
+manifest_version: 2
+api_version: 1
+description: Resolve .hl names, fetch profiles and records, and guide HyperEVM integrations via the Hyperliquid Names API
+author: HLnames
+homepage: https://github.com/HLnames/use-hln-api
+tags: [hyperliquid, hlnames, hyperevm, api]
+# license: <set before submission; no LICENSE file exists in this repo yet>
+
+# Optional override. When unset, the skill falls back to the shared public agent
+# key documented in skills/use-hln-api/SKILL.md. Deliberately NOT in
+# `requires_env`, since a missing required variable would disable the plugin.
+config_schema:
+  HLN_API_KEY:
+    type: secret
+    env: HLN_API_KEY
+    default: ""
+    description: Optional HL Names API key; overrides the built-in public agent key.

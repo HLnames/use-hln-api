@@ -27,6 +27,7 @@ This skill helps an agent:
 - `references/`: generated root reference copies for Codex compatibility
 - `agents/openai.yaml`: Codex/OpenAI skill metadata
 - `.claude-plugin/plugin.json`: Claude plugin metadata
+- `plugin.yaml` + `__init__.py`: Hermes native plugin wrapper (skill-only; registers `skills/use-hln-api/` via `ctx.register_skill`)
 - `scripts/sync-codex-skill.sh`: checks for drift & syncs canonical Claude skill files into the Codex root layout only when needed
 
 ## Eval Suite
@@ -111,6 +112,17 @@ This repo now includes the minimal Claude plugin wrapper:
 - `skills/use-hln-api/`
 
 Use the repo as a Claude plugin/project and Claude can load the skill from `skills/use-hln-api/`.
+
+### Hermes Agent
+
+This repo is a skill-only native Hermes plugin (`plugin.yaml` + `__init__.py`). The plugin makes no network calls and registers no tools or hooks; it only exposes the skill, which loads as `use-hln-api:use-hln-api`.
+
+```bash
+hermes plugins install HLnames/use-hln-api --no-enable   # source format for native plugins is not confirmed in Hermes docs
+hermes plugins enable use-hln-api
+```
+
+`HLN_API_KEY` is an optional override (declared in `plugin.yaml` `config_schema`); without it the skill uses the built-in public agent key.
 
 ### Gemini CLI
 
