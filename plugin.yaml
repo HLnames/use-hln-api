@@ -6,7 +6,7 @@ description: Resolve .hl names, fetch profiles and records, and guide HyperEVM i
 author: HLnames
 homepage: https://github.com/HLnames/use-hln-api
 tags: [hyperliquid, hlnames, hyperevm, api]
-# license: <set before submission; no LICENSE file exists in this repo yet>
+license: MIT
 
 # Optional override. When unset, the skill falls back to the shared public agent
 # key documented in skills/use-hln-api/SKILL.md. Deliberately NOT in

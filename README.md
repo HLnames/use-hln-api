@@ -118,7 +118,7 @@ Use the repo as a Claude plugin/project and Claude can load the skill from `skil
 This repo is a skill-only native Hermes plugin (`plugin.yaml` + `__init__.py`). The plugin makes no network calls and registers no tools or hooks; it only exposes the skill, which loads as `use-hln-api:use-hln-api`.
 
 ```bash
-hermes plugins install HLnames/use-hln-api --no-enable   # source format for native plugins is not confirmed in Hermes docs
+hermes plugins install HLnames/use-hln-api --no-enable
 hermes plugins enable use-hln-api
 ```
 
