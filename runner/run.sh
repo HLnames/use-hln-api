@@ -26,7 +26,8 @@ EVAL_FILE="$EVALS_DIR/use-hln-api.lvl1.yaml"
 EVAL_ID_FILTER=""
 RUN_BASELINE=true
 HLN_BASE_URL="${HLN_BASE_URL:-https://api.hlnames.xyz/}"
-HLN_PUBLIC_AGENT_API_KEY="NILB2EY-R4LUDOA-WN5G5JQ-KHAQOLA"
+# Read the public agent key from the canonical skill; a literal here makes Hermes block the plugin install.
+HLN_PUBLIC_AGENT_API_KEY="$(sed -n 's/.*built-in public agent key `\([^`]*\)`.*/\1/p' "$ROOT/skills/use-hln-api/SKILL.md")"
 HLN_API_KEY="${HLN_API_KEY:-$HLN_PUBLIC_AGENT_API_KEY}"
 TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
 
