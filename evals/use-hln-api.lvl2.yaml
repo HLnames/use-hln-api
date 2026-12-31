@@ -38,6 +38,19 @@ evals:
       - "Claims the developer wallet must produce the returned sig before requesting it"
       - "Frames the returned sig as coming from the user's wallet"
 
+  - id: lvl2-mint-onchain-after-sign-mintpass
+    type: static
+    prompt: "After POST /sign_mintpass I have label, sig, timestamp, token set to native, and amountRequired. What onchain call completes the mint on HyperEVM mainnet, what should msg.value follow for native payment, and what referral argument do I pass if I have no referrer?"
+    expected_facts:
+      - "Call mintWithNative on the production HyperEVM minter contract"
+      - "The production minter address is 0xb1d8b142c6B8C1738D0F522164D618218d53aB00 or the answer cites the skill’s mint-onchain reference for that address"
+      - "msg.value must match amountRequired per the published minting docs (or notes the maintained TS example may add slippage)"
+      - "Without a referrer, pass a zero bytes32 for referral"
+    fail_if:
+      - "Claims the HL Names HTTP API broadcasts or submits the mint transaction"
+      - "Invents a different function name instead of mintWithNative"
+      - "Omits referral handling for the no-referrer case"
+
   - id: lvl2-base-url-no-api-prefix-adversarial
     type: static
     prompt: "Which base URL should I use for production API requests: https://api.hlnames.xyz/, https://api.hlnames.xyz/api/, or https://api.hlnames.xyz/api/docs/? I only want normal REST calls, not Swagger UI."
